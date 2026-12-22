@@ -112,6 +112,7 @@
       <a href="#m10">10 模块设计</a>
       <a href="#m20">20 系统设计</a>
       <a href="#m30">30 失效案例</a>
+      <a href="#m31">FTA 分析</a>
       <a href="#m40">40 标准与书籍</a>
       <a href="#m50">50 工艺与结构</a>
     </nav>
@@ -133,7 +134,7 @@
   </header>
 
   <section class="stats" aria-label="知识库统计">
-    <div class="stat"><b>32</b><span>知识文档（篇）</span></div>
+    <div class="stat"><b>36</b><span>知识文档（篇）</span></div>
     <div class="stat"><b>8</b><span>失效案例（5 个 A 级召回 / 1 个 B 级公告 / 2 条 C 级线索）</span></div>
     <div class="stat"><b>30+</b><span>已核实标准条目（国标/行标/团标）</span></div>
     <div class="stat"><b>7</b><span>工艺专题（压铸/机加工/装配/注塑/热端/矩阵）</span></div>
@@ -144,7 +145,7 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="搜索文档标题或关键词，例如：除霜、EXV、气孔、注塑、R744、NVH…" autocomplete="off">
     </label>
-    <span class="hint" id="hint">显示全部 32 篇</span>
+    <span class="hint" id="hint">显示全部 36 篇</span>
   </div>
   <div class="empty" id="empty">没有匹配的文档。换个关键词试试。</div>
 
@@ -267,6 +268,30 @@
       <div class="doc-head"><span class="doc-no">08</span><span class="doc-title">电子水泵内部密封损坏 → 漏液报警</span></div>
       <p class="desc">NHTSA 服务公告 LI.20.10-P-081088（2026-11）；压装/清洁度/干转/热老化四查</p>
       <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/案例08_电子水泵内部密封损坏泄漏_奔驰.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/30_失效案例库/案例08_电子水泵内部密封损坏泄漏_奔驰.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+  </ul>
+
+  <h2 id="m31"><span class="num">30+</span>失效分析方法与 FTA<span class="count">4 篇</span></h2>
+  <ul class="docs">
+    <li data-doc="30_失效案例库/10_分析方法/00_失效分析方法总览与选用.md">
+      <div class="doc-head"><span class="doc-no">00</span><span class="doc-title">失效分析方法总览与选用</span></div>
+      <p class="desc">方法选用矩阵、统一编号、FTA 建树规则、最小割集与定量公式示例、质量清单；GB/T 7829-2026</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/10_分析方法/00_失效分析方法总览与选用.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/30_失效案例库/10_分析方法/00_失效分析方法总览与选用.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="30_失效案例库/10_分析方法/01_FTA故障树分析_热泵空调系统.md">
+      <div class="doc-head"><span class="doc-no">01</span><span class="doc-title">FTA 故障树分析：热泵空调系统（5 棵树）</span></div>
+      <p class="desc">T1 低温制热不足（51 事件/47 个 1 阶割集）、T2 除霜除雾、T3 冷却液泄漏、T4 压缩机、T5 单温区；Mermaid 树 + 最小割集</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/10_分析方法/01_FTA故障树分析_热泵空调系统.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/30_失效案例库/10_分析方法/01_FTA故障树分析_热泵空调系统.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="30_失效案例库/10_分析方法/02_部件失效模式库.md">
+      <div class="doc-head"><span class="doc-no">02</span><span class="doc-title">部件失效模式库（细化版）</span></div>
+      <p class="desc">10 子系统 92 条：压缩机/EXV/Chiller/水泵/多通阀/HVCH/传感器/风道/管路/软件；机理→影响→探测→预防→FTA</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/10_分析方法/02_部件失效模式库.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/30_失效案例库/10_分析方法/02_部件失效模式库.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="30_失效案例库/10_分析方法/03_诊断流程与故障注入验证.md">
+      <div class="doc-head"><span class="doc-no">03</span><span class="doc-title">诊断流程与故障注入验证</span></div>
+      <p class="desc">2 棵诊断决策树、数据流判读、FI-01~16 故障注入、失效安全期望表、案例01 5Why、8D 模板、DVP 矩阵</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/10_分析方法/03_诊断流程与故障注入验证.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/30_失效案例库/10_分析方法/03_诊断流程与故障注入验证.md" target="_blank" rel="noopener">编辑</a></span></div>
     </li>
   </ul>
 
