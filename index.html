@@ -6,98 +6,351 @@
 <title>汽车热泵空调知识库</title>
 <style>
   :root{
-    --bg:#f7f8fa; --card:#fff; --text:#1b1f24; --muted:#66707a;
-    --line:#e3e7eb; --accent:#0b63ce; --chip:#eef3fb;
+    --bg:#f6f8fb; --card:#fff; --text:#16202b; --muted:#5b6875;
+    --line:#e2e8ef; --accent:#0b5fd0; --accent-soft:#eaf2ff;
+    --chip:#eef4fc; --a:#0a7a3d; --a-bg:#e3f5ea;
+    --b:#0b5fd0; --b-bg:#e8f0fe; --c:#9a6200; --c-bg:#fdf1dc;
+    --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.05);
   }
   @media (prefers-color-scheme: dark){
-    :root{ --bg:#0e1116; --card:#161b22; --text:#e6edf3; --muted:#8b949e;
-           --line:#2a313a; --accent:#6aa9ff; --chip:#1b2533; }
+    :root{
+      --bg:#0c1016; --card:#141b24; --text:#e6edf3; --muted:#93a1b0;
+      --line:#25303c; --accent:#6aa9ff; --accent-soft:#16263e;
+      --chip:#1a2635; --a:#5fd08a; --a-bg:#12301f;
+      --b:#7fb6ff; --b-bg:#142a45; --c:#e6b45a; --c-bg:#392a0f;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+    }
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
   body{margin:0;background:var(--bg);color:var(--text);
-       font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-  .wrap{max-width:960px;margin:0 auto;padding:32px 20px 56px}
-  header h1{font-size:26px;margin:0 0 6px;letter-spacing:.3px}
-  header p{margin:0;color:var(--muted)}
-  nav{margin:18px 0 6px;display:flex;flex-wrap:wrap;gap:10px}
-  nav a{color:var(--accent);text-decoration:none;font-size:14px;
-        border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--card)}
-  nav a:hover{border-color:var(--accent)}
-  h2{font-size:17px;margin:30px 0 10px;padding-left:10px;border-left:3px solid var(--accent)}
-  ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-  li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;
-     display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
-  li a{color:var(--text);text-decoration:none;font-weight:600}
-  li a:hover{color:var(--accent);text-decoration:underline}
-  .desc{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
-  .tag{font-size:12px;border-radius:999px;padding:2px 9px;background:var(--chip);color:var(--accent);white-space:nowrap}
-  .tag.c{background:#fff4e0;color:#9a6200}
-  @media (prefers-color-scheme: dark){ .tag.c{background:#3a2c0e;color:#e0b256} }
-  footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+       font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+       -webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--chip);padding:1px 5px;border-radius:5px}
+
+  .topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+          backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:1080px;margin:0 auto;padding:10px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .brand{font-weight:700;letter-spacing:.2px;margin-right:auto;white-space:nowrap}
+  .brand span{color:var(--muted);font-weight:500;font-size:12.5px;margin-left:6px}
+  .topbar nav{display:flex;gap:6px;flex-wrap:wrap}
+  .topbar nav a{font-size:13px;color:var(--text);padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+  .topbar nav a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:26px 18px 64px}
+
+  .hero{padding:20px 0 6px}
+  .hero h1{font-size:30px;line-height:1.25;margin:0 0 6px;letter-spacing:.3px}
+  .hero p{margin:0;color:var(--muted);max-width:760px}
+  .linkrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .linkrow a{font-size:13.5px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 11px;color:var(--text)}
+  .linkrow a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:22px;line-height:1.2}
+  .stat span{font-size:12.5px;color:var(--muted)}
+  @media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  .toolbar{display:flex;gap:10px;align-items:center;margin:18px 0 4px;flex-wrap:wrap}
+  .search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
+          border-radius:10px;padding:7px 12px}
+  .search input{border:0;outline:0;background:transparent;color:var(--text);font:inherit;width:100%}
+  .search svg{flex:0 0 auto;opacity:.55}
+  .hint{font-size:12.5px;color:var(--muted)}
+  .empty{display:none;margin:18px 0;padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center}
+
+  h2{display:flex;align-items:center;gap:10px;font-size:17px;margin:32px 0 12px;letter-spacing:.2px}
+  h2 .num{font:600 12px/1 ui-monospace,Consolas,monospace;color:var(--accent);background:var(--accent-soft);
+           padding:5px 7px;border-radius:7px}
+  h2 .count{font-size:12px;font-weight:500;color:var(--muted);margin-left:auto}
+
+  ul.docs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media (max-width:760px){ul.docs{grid-template-columns:1fr}}
+  ul.docs li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+             box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s}
+  ul.docs li:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .doc-head{display:flex;gap:8px;align-items:flex-start}
+  .doc-no{font:600 11.5px/1 ui-monospace,Consolas,monospace;color:var(--muted);border:1px solid var(--line);
+          border-radius:6px;padding:4px 6px;flex:0 0 auto;margin-top:2px}
+  .doc-title{font-weight:650;font-size:14.5px;line-height:1.45;color:var(--text);flex:1}
+  .desc{color:var(--muted);font-size:13px;line-height:1.65;margin:0;flex:1}
+  .doc-foot{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:2px}
+  .tag{font-size:11.5px;border-radius:999px;padding:1px 8px;white-space:nowrap;border:1px solid transparent}
+  .tag.a{color:var(--a);background:var(--a-bg)}
+  .tag.b{color:var(--b);background:var(--b-bg)}
+  .tag.c{color:var(--c);background:var(--c-bg)}
+  .tag.t{color:var(--muted);background:var(--chip)}
+  .acts{font-size:12.5px;white-space:nowrap}
+  .acts a{color:var(--muted)}
+  .acts a:hover{color:var(--accent)}
+  .acts a+a{margin-left:8px}
+
+  .note{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;
+        font-size:13px;color:var(--muted)}
+  .note b{color:var(--text)}
+  footer{margin-top:30px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+  .top{position:fixed;right:18px;bottom:18px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+       background:var(--card);color:var(--muted);display:none;align-items:center;justify-content:center;cursor:pointer;
+       box-shadow:var(--shadow);font-size:16px}
+  .top.show{display:flex}
+  @media print{
+    .topbar,.toolbar,.top,.acts,.linkrow{display:none}
+    body{background:#fff}
+    ul.docs li{break-inside:avoid;box-shadow:none}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>汽车热泵空调知识库</h1>
-    <p>热泵集成模块产品设计与开发 · 汽车空调系统设计应用 · 热泵空调失效案例 · 国标/团标</p>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand">汽车热泵空调知识库<span>· 集成模块 / 系统 / 失效 / 工艺</span></div>
     <nav>
+      <a href="#m10">10 模块设计</a>
+      <a href="#m20">20 系统设计</a>
+      <a href="#m30">30 失效案例</a>
+      <a href="#m40">40 标准与书籍</a>
+      <a href="#m50">50 工艺与结构</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <h1>汽车热泵空调知识库</h1>
+    <p>热泵集成模块产品设计与开发 · 汽车空调系统设计应用 · 热泵空调失效案例 · 国标/行标/团标 · 压铸/机加工/注塑/装配工艺与失效预防</p>
+    <div class="linkrow">
       <a href="https://github.com/samuelshi777/Samuel-thermal" target="_blank" rel="noopener">仓库首页</a>
       <a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/README.md" target="_blank" rel="noopener">使用说明</a>
       <a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/INDEX.md" target="_blank" rel="noopener">内容索引</a>
       <a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/00_协作规范/多人多AI协作规范.md" target="_blank" rel="noopener">协作规范</a>
       <a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/90_元数据/CHANGELOG.md" target="_blank" rel="noopener">变更日志</a>
-    </nav>
-    <p style="font-size:13px;margin-top:8px">在线编辑：打开任一文档 → 右上角铅笔图标 → 改完 Commit changes。任何 AI 可直接读写本地文件夹 <code>汽车热泵空调知识库</code> 后 git push。</p>
+    </div>
+    <p class="hint" style="margin-top:10px">在线编辑：打开任一文档 → 右上角铅笔图标（或点每篇的“编辑”）→ 改完 Commit changes。任何 AI 可直接读写本地文件夹 <code>汽车热泵空调知识库</code> 后 git push。</p>
   </header>
 
-  <h2>10_热泵集成模块设计</h2>
-  <ul>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/10_热泵集成模块设计/00_热泵集成模块设计总览.md" target="_blank" rel="noopener">00 热泵集成模块设计总览<span class="desc">构型选型、关键件、标定、验证；2025 行业进展（R290 TMM 量产 / -40℃ 无 PTC 采暖）</span></a><span class="tag">B级</span></li>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/10_热泵集成模块设计/01_低温制热与补气增焓.md" target="_blank" rel="noopener">01 低温制热与补气增焓<span class="desc">衰减机理、闪蒸罐 vs 经济器、中间压力、验证矩阵</span></a><span class="tag">B级</span></li>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/10_热泵集成模块设计/02_除霜策略与标定.md" target="_blank" rel="noopener">02 除霜策略与标定<span class="desc">结霜条件、四段标定、防抖三件套、8 条标定用例</span></a><span class="tag">B级</span></li>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/10_热泵集成模块设计/03_电子膨胀阀过热度标定与水路匹配.md" target="_blank" rel="noopener">03 电子膨胀阀过热度标定与水路匹配<span class="desc">前馈 MAP+过热度闭环、开度-流量曲线、水路流阻匹配</span></a><span class="tag">B级</span></li>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/10_热泵集成模块设计/04_冷媒路线与集成模块适配.md" target="_blank" rel="noopener">04 冷媒路线与集成模块适配<span class="desc">R134a / R1234yf / R744 / R290：耐压、密封、可燃性与安全策略</span></a><span class="tag">B级</span></li>
+  <section class="stats" aria-label="知识库统计">
+    <div class="stat"><b>27</b><span>知识文档（篇）</span></div>
+    <div class="stat"><b>8</b><span>失效案例（5 个 A 级召回 / 1 个 B 级公告 / 2 条 C 级线索）</span></div>
+    <div class="stat"><b>30+</b><span>已核实标准条目（国标/行标/团标）</span></div>
+    <div class="stat"><b>7</b><span>工艺专题（压铸/机加工/装配/注塑/热端/矩阵）</span></div>
+  </section>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="搜索文档标题或关键词，例如：除霜、EXV、气孔、注塑、R744…" autocomplete="off">
+    </label>
+    <span class="hint" id="hint">显示全部 27 篇</span>
+  </div>
+  <div class="empty" id="empty">没有匹配的文档。换个关键词试试。</div>
+
+  <h2 id="m10"><span class="num">10</span>热泵集成模块设计<span class="count">7 篇</span></h2>
+  <ul class="docs">
+    <li data-doc="10_热泵集成模块设计/00_热泵集成模块设计总览.md">
+      <div class="doc-head"><span class="doc-no">00</span><span class="doc-title">热泵集成模块设计总览</span></div>
+      <p class="desc">构型选型、关键件、标定、验证；2025 行业进展（R290 TMM 量产 / -40℃ 无 PTC 采暖 / 14 通阀）</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/10_热泵集成模块设计/00_热泵集成模块设计总览.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/10_热泵集成模块设计/00_热泵集成模块设计总览.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="10_热泵集成模块设计/01_低温制热与补气增焓.md">
+      <div class="doc-head"><span class="doc-no">01</span><span class="doc-title">低温制热与补气增焓</span></div>
+      <p class="desc">衰减机理、闪蒸罐 vs 经济器、中间压力扫点、验证矩阵</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/10_热泵集成模块设计/01_低温制热与补气增焓.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/10_热泵集成模块设计/01_低温制热与补气增焓.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="10_热泵集成模块设计/02_除霜策略与标定.md">
+      <div class="doc-head"><span class="doc-no">02</span><span class="doc-title">除霜策略与标定</span></div>
+      <p class="desc">结霜条件、进入/执行/退出/恢复四段标定、防误判三件套、8 条标定用例</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/10_热泵集成模块设计/02_除霜策略与标定.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/10_热泵集成模块设计/02_除霜策略与标定.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="10_热泵集成模块设计/03_电子膨胀阀过热度标定与水路匹配.md">
+      <div class="doc-head"><span class="doc-no">03</span><span class="doc-title">电子膨胀阀过热度标定与水路匹配</span></div>
+      <p class="desc">前馈 MAP + 过热度闭环、开度-流量非线性、并联支路抢流量</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/10_热泵集成模块设计/03_电子膨胀阀过热度标定与水路匹配.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/10_热泵集成模块设计/03_电子膨胀阀过热度标定与水路匹配.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="10_热泵集成模块设计/04_冷媒路线与集成模块适配.md">
+      <div class="doc-head"><span class="doc-no">04</span><span class="doc-title">冷媒路线与集成模块适配</span></div>
+      <p class="desc">R134a / R1234yf / R744 / R290：耐压、密封、可燃性、安全策略</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/10_热泵集成模块设计/04_冷媒路线与集成模块适配.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/10_热泵集成模块设计/04_冷媒路线与集成模块适配.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="10_热泵集成模块设计/05_集成模块DFMEA与设计校核清单.md">
+      <div class="doc-head"><span class="doc-no">05</span><span class="doc-title">集成模块 DFMEA 与设计校核清单</span></div>
+      <p class="desc">AIAG-VDA 七步法、12 条高优先失效链（S/O/D + AP）、30 项冻结前校核</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/10_热泵集成模块设计/05_集成模块DFMEA与设计校核清单.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/10_热泵集成模块设计/05_集成模块DFMEA与设计校核清单.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="10_热泵集成模块设计/06_冷媒物性速查与设计窗口.md">
+      <div class="doc-head"><span class="doc-no">06</span><span class="doc-title">冷媒物性速查与系统设计窗口</span></div>
+      <p class="desc">临界参数、GWP 口径、A1/A2L/A3、R744 8~13 MPa 压力量级、GB/T 45816-2025</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/10_热泵集成模块设计/06_冷媒物性速查与设计窗口.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/10_热泵集成模块设计/06_冷媒物性速查与设计窗口.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
   </ul>
 
-  <h2>20_汽车空调系统设计</h2>
-  <ul>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/20_汽车空调系统设计/00_汽车空调系统设计总览.md" target="_blank" rel="noopener">00 汽车空调系统设计总览<span class="desc">架构、模式、部件匹配、典型问题清单、标准引用</span></a><span class="tag">B级</span></li>
+  <h2 id="m20"><span class="num">20</span>汽车空调系统设计<span class="count">1 篇</span></h2>
+  <ul class="docs">
+    <li data-doc="20_汽车空调系统设计/00_汽车空调系统设计总览.md">
+      <div class="doc-head"><span class="doc-no">00</span><span class="doc-title">汽车空调系统设计总览</span></div>
+      <p class="desc">整车热管理架构、工况清单、部件匹配、典型问题预判</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/20_汽车空调系统设计/00_汽车空调系统设计总览.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/20_汽车空调系统设计/00_汽车空调系统设计总览.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
   </ul>
 
-  <h2>30_失效案例库</h2>
-  <ul>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/00_失效案例模板.md" target="_blank" rel="noopener">00 失效案例模板<span class="desc">复制后改名填写；附常用失效模式速查表</span></a><span class="tag">模板</span></li>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/案例01_特斯拉热泵EXV定位偏移致制热失效.md" target="_blank" rel="noopener">案例01 特斯拉热泵 EXV 定位偏移 → 制热失效 / 除霜不达标<span class="desc">NHTSA 22V-050（26,681 辆）+ 中国召回 26,047 辆；OTA 修复</span></a><span class="tag">A级</span></li>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/案例02_特斯拉Model3Y过保热泵硬件故障投诉.md" target="_blank" rel="noopener">案例02 特斯拉 Model 3/Y 过保后热泵硬件故障投诉<span class="desc">VCFRONT_a531，换热泵总成约 1.3 万元（车主投诉，未证实）</span></a><span class="tag c">C级线索</span></li>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/案例03_比亚迪海狮05EV空调制热时好时坏.md" target="_blank" rel="noopener">案例03 比亚迪海狮05 EV 制热时好时坏、多次维修复发<span class="desc">车质网 #1852943，换压缩机/电磁阀后复发（未证实）</span></a><span class="tag c">C级线索</span></li>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/案例04_HVCH分层失效致除霜失效_Lucid_JLR.md" target="_blank" rel="noopener">案例04 HVCH 高压冷却液加热器分层 → 除霜失效<span class="desc">Lucid 24V-011（2,042 辆）、JLR 23V-518、Webasto 24E-060；水泵预/后运行、除气、流量</span></a><span class="tag">A级</span></li>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/案例05_电动压缩机失效触发HVAC失效保护_丰田bZ4X.md" target="_blank" rel="noopener">案例05 电动压缩机失效触发 HVAC failsafe → 除霜失效<span class="desc">NHTSA 25V-577，bZ4X / RZ / Solterra 约 94,320 辆；软硬件同查</span></a><span class="tag">A级</span></li>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/案例06_水位传感器注塑壳体开裂致冷却液渗漏_东风商用车.md" target="_blank" rel="noopener">案例06 水位传感器注塑壳体开裂 → 冷却液渗漏<span class="desc">SAMR S2026M0022V，KC/KL 纯电动 312 辆；渗漏 → 线束进水短路；召回措施为堵孔取消开孔</span></a><span class="tag">A级</span></li>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/案例07_冷却液防腐不足致冷却铝板腐蚀渗漏_理想MEGA.md" target="_blank" rel="noopener">案例07 冷却液防腐不足 → 冷却铝板腐蚀渗漏<span class="desc">SAMR S2025M0174V，MEGA 11,411 辆；换冷却液 + 电池 + 前电机控制器</span></a><span class="tag">A级</span></li>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/案例08_电子水泵内部密封损坏泄漏_奔驰.md" target="_blank" rel="noopener">案例08 电子水泵内部密封损坏 → 漏液报警<span class="desc">NHTSA 服务公告 LI.20.10-P-081088（2026-11）；压装/清洁度/干转/热老化四查</span></a><span class="tag">B级</span></li>
+  <h2 id="m30"><span class="num">30</span>失效案例库<span class="count">9 篇（含模板）</span></h2>
+  <ul class="docs">
+    <li data-doc="30_失效案例库/00_失效案例模板.md">
+      <div class="doc-head"><span class="doc-no">00</span><span class="doc-title">失效案例模板</span></div>
+      <p class="desc">复制后改名填写；附常用失效模式速查表</p>
+      <div class="doc-foot"><span class="tag t">模板</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/00_失效案例模板.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/30_失效案例库/00_失效案例模板.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="30_失效案例库/案例01_特斯拉热泵EXV定位偏移致制热失效.md">
+      <div class="doc-head"><span class="doc-no">01</span><span class="doc-title">特斯拉热泵 EXV 定位偏移 → 制热失效</span></div>
+      <p class="desc">NHTSA 22V-050（26,681 辆）+ 中国召回 26,047 辆；OTA 修复；失效安全缺失</p>
+      <div class="doc-foot"><span class="tag a">A级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/案例01_特斯拉热泵EXV定位偏移致制热失效.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/30_失效案例库/案例01_特斯拉热泵EXV定位偏移致制热失效.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="30_失效案例库/案例02_特斯拉Model3Y过保热泵硬件故障投诉.md">
+      <div class="doc-head"><span class="doc-no">02</span><span class="doc-title">特斯拉 Model 3/Y 过保后热泵硬件故障投诉</span></div>
+      <p class="desc">VCFRONT_a531，换热泵总成约 1.3 万元（车主投诉，未证实）</p>
+      <div class="doc-foot"><span class="tag c">C级线索</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/案例02_特斯拉Model3Y过保热泵硬件故障投诉.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/30_失效案例库/案例02_特斯拉Model3Y过保热泵硬件故障投诉.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="30_失效案例库/案例03_比亚迪海狮05EV空调制热时好时坏.md">
+      <div class="doc-head"><span class="doc-no">03</span><span class="doc-title">比亚迪海狮 05 EV 制热时好时坏、多次维修复发</span></div>
+      <p class="desc">车质网 #1852943，换压缩机/电磁阀后复发（未证实）</p>
+      <div class="doc-foot"><span class="tag c">C级线索</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/案例03_比亚迪海狮05EV空调制热时好时坏.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/30_失效案例库/案例03_比亚迪海狮05EV空调制热时好时坏.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="30_失效案例库/案例04_HVCH分层失效致除霜失效_Lucid_JLR.md">
+      <div class="doc-head"><span class="doc-no">04</span><span class="doc-title">HVCH 高压冷却液加热器分层 → 除霜失效</span></div>
+      <p class="desc">Lucid 24V-011（2,042 辆）、JLR 23V-518、Webasto 24E-060；水泵预/后运行、除气、流量</p>
+      <div class="doc-foot"><span class="tag a">A级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/案例04_HVCH分层失效致除霜失效_Lucid_JLR.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/30_失效案例库/案例04_HVCH分层失效致除霜失效_Lucid_JLR.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="30_失效案例库/案例05_电动压缩机失效触发HVAC失效保护_丰田bZ4X.md">
+      <div class="doc-head"><span class="doc-no">05</span><span class="doc-title">电动压缩机失效触发 HVAC failsafe → 除霜失效</span></div>
+      <p class="desc">NHTSA 25V-577，bZ4X / RZ / Solterra 约 94,320 辆；软硬件同查</p>
+      <div class="doc-foot"><span class="tag a">A级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/案例05_电动压缩机失效触发HVAC失效保护_丰田bZ4X.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/30_失效案例库/案例05_电动压缩机失效触发HVAC失效保护_丰田bZ4X.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="30_失效案例库/案例06_水位传感器注塑壳体开裂致冷却液渗漏_东风商用车.md">
+      <div class="doc-head"><span class="doc-no">06</span><span class="doc-title">水位传感器注塑壳体开裂 → 冷却液渗漏</span></div>
+      <p class="desc">SAMR S2026M0022V，KC/KL 纯电动 312 辆；渗漏 → 线束进水短路；召回措施为堵孔取消开孔</p>
+      <div class="doc-foot"><span class="tag a">A级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/案例06_水位传感器注塑壳体开裂致冷却液渗漏_东风商用车.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/30_失效案例库/案例06_水位传感器注塑壳体开裂致冷却液渗漏_东风商用车.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="30_失效案例库/案例07_冷却液防腐不足致冷却铝板腐蚀渗漏_理想MEGA.md">
+      <div class="doc-head"><span class="doc-no">07</span><span class="doc-title">冷却液防腐不足 → 冷却铝板腐蚀渗漏</span></div>
+      <p class="desc">SAMR S2025M0174V，MEGA 11,411 辆；换冷却液 + 电池 + 前电机控制器</p>
+      <div class="doc-foot"><span class="tag a">A级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/案例07_冷却液防腐不足致冷却铝板腐蚀渗漏_理想MEGA.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/30_失效案例库/案例07_冷却液防腐不足致冷却铝板腐蚀渗漏_理想MEGA.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="30_失效案例库/案例08_电子水泵内部密封损坏泄漏_奔驰.md">
+      <div class="doc-head"><span class="doc-no">08</span><span class="doc-title">电子水泵内部密封损坏 → 漏液报警</span></div>
+      <p class="desc">NHTSA 服务公告 LI.20.10-P-081088（2026-11）；压装/清洁度/干转/热老化四查</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/30_失效案例库/案例08_电子水泵内部密封损坏泄漏_奔驰.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/30_失效案例库/案例08_电子水泵内部密封损坏泄漏_奔驰.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
   </ul>
 
-  <h2>50_工艺与结构设计</h2>
-  <ul>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/50_工艺与结构设计/00_工艺与结构设计总览.md" target="_blank" rel="noopener">00 工艺与结构设计总览<span class="desc">工艺链、密封界面、工艺缺陷→系统故障、DFM 评审清单</span></a><span class="tag">B级</span></li>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/50_工艺与结构设计/01_压铸件设计与失效预防.md" target="_blank" rel="noopener">01 压铸件设计与失效预防<span class="desc">铝合金阀块/流道板：气孔/缩孔/冷隔/热裂、壁厚与浇口规则、X-ray/氦检</span></a><span class="tag">B级</span></li>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/50_工艺与结构设计/02_机加工与密封面设计.md" target="_blank" rel="noopener">02 机加工与密封面设计<span class="desc">平面度/粗糙度/刀纹、O 圈槽、交叉孔毛刺、螺纹、清洁度（ISO 16232 思路）</span></a><span class="tag">B级</span></li>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/50_工艺与结构设计/03_装配结构与连接设计.md" target="_blank" rel="noopener">03 装配结构与连接设计<span class="desc">螺栓拧紧、压装曲线、钎焊/激光焊/FSW、快插、防错、氦检/压降法</span></a><span class="tag">B级</span></li>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/50_工艺与结构设计/04_注塑件设计与失效预防.md" target="_blank" rel="noopener">04 注塑件设计与失效预防<span class="desc">材料相容、熔接线、嵌件、蠕变、水解/应力开裂、冷冻冻胀</span></a><span class="tag">B级</span></li>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/50_工艺与结构设计/05_热端部件与隔热结构设计.md" target="_blank" rel="noopener">05 热端部件与隔热结构设计<span class="desc">排气侧/水冷冷凝器/HVCH/暖风芯体：隔热、热桥截断、膨胀差、耐温</span></a><span class="tag">B级</span></li>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/50_工艺与结构设计/06_工艺失效模式速查与预防矩阵.md" target="_blank" rel="noopener">06 工艺失效模式速查与预防矩阵<span class="desc">跨工艺 FMEA 速查：失效模式→系统后果→设计预防→过程控制→验证</span></a><span class="tag">B级</span></li>
+  <h2 id="m40"><span class="num">40</span>书籍与标准<span class="count">2 篇</span></h2>
+  <ul class="docs">
+    <li data-doc="40_书籍与标准/01_汽车热泵空调相关国标行标清单.md">
+      <div class="doc-head"><span class="doc-no">01</span><span class="doc-title">汽车热泵空调相关国标/行标/团标清单</span></div>
+      <p class="desc">已联网核实：GB/T 21361-2017、GB/T 37123-2018、GB/T 22068-2025、T/TMAC 217-2025、GB/T 45816-2025 等</p>
+      <div class="doc-foot"><span class="tag a">A级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/40_书籍与标准/01_汽车热泵空调相关国标行标清单.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/40_书籍与标准/01_汽车热泵空调相关国标行标清单.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="40_书籍与标准/02_书籍与参考资料清单.md">
+      <div class="doc-head"><span class="doc-no">02</span><span class="doc-title">书籍与参考资料清单</span></div>
+      <p class="desc">已核实 3 本中文专著（ISBN 级信息）+ 知网 / SAE / NHTSA 检索入口</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/40_书籍与标准/02_书籍与参考资料清单.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/40_书籍与标准/02_书籍与参考资料清单.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
   </ul>
 
-  <h2>40_书籍与标准</h2>
-  <ul>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/40_书籍与标准/01_汽车热泵空调相关国标行标清单.md" target="_blank" rel="noopener">01 汽车热泵空调相关国标/行标/团标清单<span class="desc">已联网核实：GB/T 21361-2017、GB/T 37123-2018、GB/T 22068-2025、T/TMAC 217-2025 等</span></a><span class="tag">A级</span></li>
-    <li><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/40_书籍与标准/02_书籍与参考资料清单.md" target="_blank" rel="noopener">02 书籍与参考资料清单<span class="desc">已核实 3 本中文专著（ISBN 级信息）+ 知网/SAE/NHTSA 检索入口</span></a><span class="tag">B级</span></li>
+  <h2 id="m50"><span class="num">50</span>工艺与结构设计<span class="count">8 篇</span></h2>
+  <ul class="docs">
+    <li data-doc="50_工艺与结构设计/00_工艺与结构设计总览.md">
+      <div class="doc-head"><span class="doc-no">00</span><span class="doc-title">工艺与结构设计总览</span></div>
+      <p class="desc">工艺链、密封界面四原则、工艺缺陷→系统故障、DFM 评审清单</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/50_工艺与结构设计/00_工艺与结构设计总览.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/50_工艺与结构设计/00_工艺与结构设计总览.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="50_工艺与结构设计/01_压铸件设计与失效预防.md">
+      <div class="doc-head"><span class="doc-no">01</span><span class="doc-title">压铸件设计与失效预防</span></div>
+      <p class="desc">铝合金阀块/流道板：气孔/缩孔/冷隔/热裂、壁厚与浇口规则、X-ray/CT 与氦检</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/50_工艺与结构设计/01_压铸件设计与失效预防.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/50_工艺与结构设计/01_压铸件设计与失效预防.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="50_工艺与结构设计/02_机加工与密封面设计.md">
+      <div class="doc-head"><span class="doc-no">02</span><span class="doc-title">机加工与密封面设计</span></div>
+      <p class="desc">平面度/粗糙度/刀纹、O 圈槽与压缩率、交叉孔毛刺、螺纹、清洁度（ISO 16232 思路）</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/50_工艺与结构设计/02_机加工与密封面设计.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/50_工艺与结构设计/02_机加工与密封面设计.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="50_工艺与结构设计/03_装配结构与连接设计.md">
+      <div class="doc-head"><span class="doc-no">03</span><span class="doc-title">装配结构与连接设计</span></div>
+      <p class="desc">螺栓拧紧、压装曲线、钎焊/激光焊/FSW、快插、防错、氦检/压降法</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/50_工艺与结构设计/03_装配结构与连接设计.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/50_工艺与结构设计/03_装配结构与连接设计.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="50_工艺与结构设计/04_注塑件设计与失效预防.md">
+      <div class="doc-head"><span class="doc-no">04</span><span class="doc-title">注塑件设计与失效预防</span></div>
+      <p class="desc">材料相容、熔接线、嵌件、蠕变、水解/应力开裂、冷冻冻胀</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/50_工艺与结构设计/04_注塑件设计与失效预防.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/50_工艺与结构设计/04_注塑件设计与失效预防.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="50_工艺与结构设计/05_热端部件与隔热结构设计.md">
+      <div class="doc-head"><span class="doc-no">05</span><span class="doc-title">热端部件与隔热结构设计</span></div>
+      <p class="desc">排气侧/水冷冷凝器/HVCH/暖风芯体：隔热、热桥截断、膨胀差、周边件耐温</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/50_工艺与结构设计/05_热端部件与隔热结构设计.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/50_工艺与结构设计/05_热端部件与隔热结构设计.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="50_工艺与结构设计/06_工艺失效模式速查与预防矩阵.md">
+      <div class="doc-head"><span class="doc-no">06</span><span class="doc-title">工艺失效模式速查与预防矩阵</span></div>
+      <p class="desc">跨工艺 FMEA 速查：失效模式→系统后果→设计预防→过程控制→验证（18 行）</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/50_工艺与结构设计/06_工艺失效模式速查与预防矩阵.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/50_工艺与结构设计/06_工艺失效模式速查与预防矩阵.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="50_工艺与结构设计/07_关键工艺CTQ与检验矩阵.md">
+      <div class="doc-head"><span class="doc-no">07</span><span class="doc-title">关键工艺 CTQ 与检验矩阵</span></div>
+      <p class="desc">压铸/机加工/焊接/装配/注塑的 CTQ、量具、频次、MSA/GRR、SPC、不合格处置</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/50_工艺与结构设计/07_关键工艺CTQ与检验矩阵.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/50_工艺与结构设计/07_关键工艺CTQ与检验矩阵.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
   </ul>
+
+  <div class="note">
+    <b>阅读约定：</b>证据等级 <span class="tag a">A级</span> 可溯源原文（召回公告 / 标准条目） · <span class="tag b">B级</span> 二手可信 / 行业通识（含 AI 整理） · <span class="tag c">C级</span> 待验证线索。
+    协作规则：只追加不删除、不编造标准号与数据、数值带工况单位、分歧标 <code>[争议]</code>、所有限值以项目图纸/规范为准。
+  </div>
 
   <footer>
-    更新：2026-12-23 · 证据等级：A=可溯源原文（召回/标准），B=二手可信，C=待验证线索 · 协作规则：只追加不删除、不编造标准号/数据、数值带工况单位、分歧标 [争议]
+    更新：2026-12-23 · 仓库：samuelshi777/Samuel-thermal · 本地路径：<code>汽车热泵空调知识库/</code> · 新增文档请同步 <code>INDEX.md</code> 与 <code>90_元数据/CHANGELOG.md</code>
   </footer>
 </div>
+
+<button class="top" id="top" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var q = document.getElementById('q');
+  var items = Array.prototype.slice.call(document.querySelectorAll('ul.docs li'));
+  var hint = document.getElementById('hint');
+  var empty = document.getElementById('empty');
+  var total = items.length;
+
+  function apply(){
+    var term = (q.value || '').trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function(li){
+      var text = (li.textContent + ' ' + (li.getAttribute('data-doc') || '')).toLowerCase();
+      var ok = !term || text.indexOf(term) !== -1;
+      li.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    // 隐藏空的分组
+    document.querySelectorAll('h2').forEach(function(h){
+      var ul = h.nextElementSibling;
+      if (!ul || ul.tagName !== 'UL') return;
+      var visible = Array.prototype.some.call(ul.children, function(li){ return li.style.display !== 'none'; });
+      h.style.display = visible ? '' : 'none';
+      ul.style.display = visible ? '' : 'none';
+    });
+    hint.textContent = term ? ('匹配 ' + shown + ' / ' + total + ' 篇') : ('显示全部 ' + total + ' 篇');
+    empty.style.display = shown ? 'none' : 'block';
+  }
+  q.addEventListener('input', apply);
+
+  var top = document.getElementById('top');
+  window.addEventListener('scroll', function(){
+    top.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  top.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+})();
+</script>
 </body>
 </html>
