@@ -8,3 +8,4 @@
 | 2026-12-22 | WorkBuddy | 联网核实国标/行标/团标，重写标准清单（A级）；补充集成模块 2025 行业进展速记 |
 | 2026-12-22 | WorkBuddy | 推送至 GitHub 仓库 samuelshi777/Samuel-thermal（main 分支，初始提交 a2caf76） |
 | 2026-12-22 | WorkBuddy | 新增设计模块 3 篇（补气增焓、除霜标定、EXV 与水路匹配）+ 失效案例 3 篇（案例01 A级、案例02/03 C级线索）；更新 INDEX |
+| 2026-12-22 | WorkBuddy | 新增 index.html 目录页；新增 10/04 冷媒路线与集成模块适配；新增案例04（HVCH 分层，NHTSA 24V-011）、案例05（压缩机 failsafe，NHTSA 25V-577）；书籍清单核实 3 本专著 |
