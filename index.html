@@ -133,7 +133,7 @@
   </header>
 
   <section class="stats" aria-label="知识库统计">
-    <div class="stat"><b>27</b><span>知识文档（篇）</span></div>
+    <div class="stat"><b>32</b><span>知识文档（篇）</span></div>
     <div class="stat"><b>8</b><span>失效案例（5 个 A 级召回 / 1 个 B 级公告 / 2 条 C 级线索）</span></div>
     <div class="stat"><b>30+</b><span>已核实标准条目（国标/行标/团标）</span></div>
     <div class="stat"><b>7</b><span>工艺专题（压铸/机加工/装配/注塑/热端/矩阵）</span></div>
@@ -142,9 +142,9 @@
   <div class="toolbar">
     <label class="search">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="搜索文档标题或关键词，例如：除霜、EXV、气孔、注塑、R744…" autocomplete="off">
+      <input id="q" type="search" placeholder="搜索文档标题或关键词，例如：除霜、EXV、气孔、注塑、R744、NVH…" autocomplete="off">
     </label>
-    <span class="hint" id="hint">显示全部 27 篇</span>
+    <span class="hint" id="hint">显示全部 32 篇</span>
   </div>
   <div class="empty" id="empty">没有匹配的文档。换个关键词试试。</div>
 
@@ -187,12 +187,37 @@
     </li>
   </ul>
 
-  <h2 id="m20"><span class="num">20</span>汽车空调系统设计<span class="count">1 篇</span></h2>
+  <h2 id="m20"><span class="num">20</span>汽车空调系统设计<span class="count">6 篇</span></h2>
   <ul class="docs">
     <li data-doc="20_汽车空调系统设计/00_汽车空调系统设计总览.md">
       <div class="doc-head"><span class="doc-no">00</span><span class="doc-title">汽车空调系统设计总览</span></div>
-      <p class="desc">整车热管理架构、工况清单、部件匹配、典型问题预判</p>
+      <p class="desc">整车热管理架构、工况清单、部件匹配、典型问题预判 + 本目录 5 篇专题索引</p>
       <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/20_汽车空调系统设计/00_汽车空调系统设计总览.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/20_汽车空调系统设计/00_汽车空调系统设计总览.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="20_汽车空调系统设计/01_多温区与风道分配设计.md">
+      <div class="doc-head"><span class="doc-no">01</span><span class="doc-title">多温区与风道分配设计</span></div>
+      <p class="desc">混风架构（串联/并联/分区）、blend door、风量分配、目标出风温度、风门丢步与串温</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/20_汽车空调系统设计/01_多温区与风道分配设计.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/20_汽车空调系统设计/01_多温区与风道分配设计.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="20_汽车空调系统设计/02_除雾除霜与视野安全.md">
+      <div class="doc-head"><span class="doc-no">02</span><span class="doc-title">除雾除霜与视野安全</span></div>
+      <p class="desc">GB 11555-2025（2026-01-01 实施）：除霜 20min/80%、除雾 10min/90%；露点、再热除湿、失效安全</p>
+      <div class="doc-foot"><span class="tag a">A级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/20_汽车空调系统设计/02_除雾除霜与视野安全.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/20_汽车空调系统设计/02_除雾除霜与视野安全.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="20_汽车空调系统设计/03_电池热管理与整车耦合.md">
+      <div class="doc-head"><span class="doc-no">03</span><span class="doc-title">电池热管理与整车耦合</span></div>
+      <p class="desc">液冷/直冷、Chiller、多通阀、模式仲裁；GB 38031-2025 热扩散 5min 报警；内漏隔离</p>
+      <div class="doc-foot"><span class="tag a">A级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/20_汽车空调系统设计/03_电池热管理与整车耦合.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/20_汽车空调系统设计/03_电池热管理与整车耦合.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="20_汽车空调系统设计/04_余热回收与低温续航.md">
+      <div class="doc-head"><span class="doc-no">04</span><span class="doc-title">余热回收与低温续航</span></div>
+      <p class="desc">热源盘点、COP 算术（蒸发温度 -15→+10℃）、多通阀拓扑、能量管理、续航示例测算</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/20_汽车空调系统设计/04_余热回收与低温续航.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/20_汽车空调系统设计/04_余热回收与低温续航.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="20_汽车空调系统设计/05_NVH与声学设计.md">
+      <div class="doc-head"><span class="doc-no">05</span><span class="doc-title">NVH 与声学设计</span></div>
+      <p class="desc">压缩机/EXV/水泵/鼓风机声源与阶次估算、隔振与消声、声品质、投诉对照、标定用例</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/20_汽车空调系统设计/05_NVH与声学设计.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/20_汽车空调系统设计/05_NVH与声学设计.md" target="_blank" rel="noopener">编辑</a></span></div>
     </li>
   </ul>
 
