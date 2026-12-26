@@ -48,7 +48,7 @@
   .linkrow a{font-size:13.5px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 11px;color:var(--text)}
   .linkrow a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
 
-  .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+  .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0 6px}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
   .stat b{display:block;font-size:22px;line-height:1.2}
   .stat span{font-size:12.5px;color:var(--muted)}
@@ -117,6 +117,7 @@
       <a href="#m50">50 工艺与结构</a>
       <a href="#m60">60 计算表格</a>
       <a href="#m70">70 集成系统</a>
+      <a href="#m80">80 可靠性与验证</a>
     </nav>
   </div>
 </div>
@@ -136,11 +137,12 @@
   </header>
 
   <section class="stats" aria-label="知识库统计">
-    <div class="stat"><b>50</b><span>知识文档（篇）</span></div>
+    <div class="stat"><b>53</b><span>知识文档（篇）</span></div>
     <div class="stat"><b>8</b><span>失效案例（5 个 A 级召回 / 1 个 B 级公告 / 2 条 C 级线索）</span></div>
     <div class="stat"><b>30+</b><span>已核实标准条目（国标/行标/团标）</span></div>
     <div class="stat"><b>7</b><span>工艺专题（压铸/机加工/装配/注塑/热端/矩阵）</span></div>
     <div class="stat"><b>11</b><span>集成系统专题（架构/阀流路/域控/能量/标定/FMEA/计算/路线/评审）</span></div>
+    <div class="stat"><b>3</b><span>可靠性与验证专题（可靠性分析 / 72 项试验大纲 / 73 条合装 DFMEA）</span></div>
   </section>
 
   <div class="toolbar">
@@ -148,7 +150,7 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="搜索文档标题或关键词，例如：除霜、EXV、气孔、注塑、R744、NVH…" autocomplete="off">
     </label>
-    <span class="hint" id="hint">显示全部 50 篇</span>
+    <span class="hint" id="hint">显示全部 53 篇</span>
   </div>
   <div class="empty" id="empty">没有匹配的文档。换个关键词试试。</div>
 
@@ -435,6 +437,25 @@
       <div class="doc-head"><span class="doc-no">10</span><span class="doc-title">系统设计易错避坑指南（64 条）</span></div>
       <p class="desc">7 个系统域 64 个坑：架构/模式/控制/标定/能量/FMEA/交付；附口诀与 12 问评审</p>
       <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/70_热管理集成系统设计/10_系统设计易错避坑指南.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/70_热管理集成系统设计/10_系统设计易错避坑指南.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+  </ul>
+
+  <h2 id="m80"><span class="num">80</span>可靠性与试验验证<span class="count">3 篇</span></h2>
+  <ul class="docs">
+    <li data-doc="80_可靠性与试验验证/00_热管理集成模块可靠性分析.md">
+      <div class="doc-head"><span class="doc-no">00</span><span class="doc-title">热管理集成模块可靠性分析</span></div>
+      <p class="desc">指标与串联分配、载荷剖面与 Miner 算例、13 类失效机理、加速模型 3 算例、样本量、11 子件要点</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/80_可靠性与试验验证/00_热管理集成模块可靠性分析.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/80_可靠性与试验验证/00_热管理集成模块可靠性分析.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="80_可靠性与试验验证/01_可靠性试验验证大纲与判定.md">
+      <div class="doc-head"><span class="doc-no">01</span><span class="doc-title">可靠性试验验证大纲与判定（DVP&R）</span></div>
+      <p class="desc">A~H 八组 72 项：条件/样本/判据/对应失效；试验顺序、统计判定、十种假试验、报告字段</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/80_可靠性与试验验证/01_可靠性试验验证大纲与判定.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/80_可靠性与试验验证/01_可靠性试验验证大纲与判定.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="80_可靠性与试验验证/02_水剂合装大集成模块DFMEA.md">
+      <div class="doc-head"><span class="doc-no">02</span><span class="doc-title">水剂合装大集成模块 DFMEA（73 条）</span></div>
+      <p class="desc">结构树/功能网、73 条失效链（S/O/D/AP）、解决方案类型 DS-1~DS-6 与方向、Top 10、闭环映射</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/80_可靠性与试验验证/02_水剂合装大集成模块DFMEA.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/80_可靠性与试验验证/02_水剂合装大集成模块DFMEA.md" target="_blank" rel="noopener">编辑</a></span></div>
     </li>
   </ul>
 
