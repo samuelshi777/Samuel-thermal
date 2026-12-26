@@ -48,7 +48,7 @@
   .linkrow a{font-size:13.5px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 11px;color:var(--text)}
   .linkrow a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
 
-  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+  .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 6px}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
   .stat b{display:block;font-size:22px;line-height:1.2}
   .stat span{font-size:12.5px;color:var(--muted)}
@@ -116,6 +116,7 @@
       <a href="#m40">40 标准与书籍</a>
       <a href="#m50">50 工艺与结构</a>
       <a href="#m60">60 计算表格</a>
+      <a href="#m70">70 集成系统</a>
     </nav>
   </div>
 </div>
@@ -135,10 +136,11 @@
   </header>
 
   <section class="stats" aria-label="知识库统计">
-    <div class="stat"><b>38</b><span>知识文档（篇）</span></div>
+    <div class="stat"><b>48</b><span>知识文档（篇）</span></div>
     <div class="stat"><b>8</b><span>失效案例（5 个 A 级召回 / 1 个 B 级公告 / 2 条 C 级线索）</span></div>
     <div class="stat"><b>30+</b><span>已核实标准条目（国标/行标/团标）</span></div>
     <div class="stat"><b>7</b><span>工艺专题（压铸/机加工/装配/注塑/热端/矩阵）</span></div>
+    <div class="stat"><b>10</b><span>集成系统专题（架构/阀流路/域控/能量/标定/FMEA/计算/路线/评审）</span></div>
   </section>
 
   <div class="toolbar">
@@ -146,7 +148,7 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="搜索文档标题或关键词，例如：除霜、EXV、气孔、注塑、R744、NVH…" autocomplete="off">
     </label>
-    <span class="hint" id="hint">显示全部 38 篇</span>
+    <span class="hint" id="hint">显示全部 48 篇</span>
   </div>
   <div class="empty" id="empty">没有匹配的文档。换个关键词试试。</div>
 
@@ -371,6 +373,60 @@
     <br><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/60_设计计算表格/热泵集成模块设计计算校核表.xlsx" target="_blank" rel="noopener">在线查看</a> ·
     <a href="https://samuelshi777.github.io/Samuel-thermal/60_设计计算表格/热泵集成模块设计计算校核表.xlsx" download>下载 xlsx（Pages 直链）</a>
   </div>
+
+  <h2 id="m70"><span class="num">70</span>热管理集成系统设计<span class="count">10 篇</span></h2>
+  <ul class="docs">
+    <li data-doc="70_热管理集成系统设计/00_热管理集成系统设计总览.md">
+      <div class="doc-head"><span class="doc-no">00</span><span class="doc-title">热管理集成系统设计总览</span></div>
+      <p class="desc">系统边界、集成度分级（L1~L4）、八步设计流程、指标体系、9 篇专题导航</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/70_热管理集成系统设计/00_热管理集成系统设计总览.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/70_热管理集成系统设计/00_热管理集成系统设计总览.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="70_热管理集成系统设计/01_整车热管理架构与拓扑选型.md">
+      <div class="doc-head"><span class="doc-no">01</span><span class="doc-title">整车热管理架构与拓扑选型</span></div>
+      <p class="desc">六类架构对比、温度位阶、选型决策树、行业样本（B 级口径）、常见架构错误</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/70_热管理集成系统设计/01_整车热管理架构与拓扑选型.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/70_热管理集成系统设计/01_整车热管理架构与拓扑选型.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="70_热管理集成系统设计/02_多通阀与模式切换流路设计.md">
+      <div class="doc-head"><span class="doc-no">02</span><span class="doc-title">多通阀与模式切换流路设计</span></div>
+      <p class="desc">端口定义表、模式—端口矩阵、切换路径与死端检查、阀选型、8 类失效模式</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/70_热管理集成系统设计/02_多通阀与模式切换流路设计.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/70_热管理集成系统设计/02_多通阀与模式切换流路设计.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="70_热管理集成系统设计/03_热管理域控制器与软件架构.md">
+      <div class="doc-head"><span class="doc-no">03</span><span class="doc-title">热管理域控制器与软件架构</span></div>
+      <p class="desc">域控硬件、五层软件、状态机、仲裁优先级、保护降级矩阵、ICD 模板</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/70_热管理集成系统设计/03_热管理域控制器与软件架构.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/70_热管理集成系统设计/03_热管理域控制器与软件架构.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="70_热管理集成系统设计/04_热管理能量管理与续航匹配.md">
+      <div class="doc-head"><span class="doc-no">04</span><span class="doc-title">热管理能量管理与续航匹配</span></div>
+      <p class="desc">热平衡、热负荷算例、COP 影响因素、五层节能策略、快充/驻车、续航账</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/70_热管理集成系统设计/04_热管理能量管理与续航匹配.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/70_热管理集成系统设计/04_热管理能量管理与续航匹配.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="70_热管理集成系统设计/05_热管理系统标定与验证.md">
+      <div class="doc-head"><span class="doc-no">05</span><span class="doc-title">热管理系统标定与验证</span></div>
+      <p class="desc">六阶段标定流程、工况矩阵、GB 11555-2025 / GB 38031-2025 法规项、DVP&R 模板、数据判读</p>
+      <div class="doc-foot"><span class="tag a">A/B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/70_热管理集成系统设计/05_热管理系统标定与验证.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/70_热管理集成系统设计/05_热管理系统标定与验证.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="70_热管理集成系统设计/06_热管理系统级FMEA与冗余设计.md">
+      <div class="doc-head"><span class="doc-no">06</span><span class="doc-title">热管理系统级 FMEA 与冗余设计</span></div>
+      <p class="desc">14 条系统级失效链（S/O/D/AP 示例）、失效安全六原则、冗余/降级矩阵、共因失效、案例映射</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/70_热管理集成系统设计/06_热管理系统级FMEA与冗余设计.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/70_热管理集成系统设计/06_热管理系统级FMEA与冗余设计.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="70_热管理集成系统设计/07_热管理集成系统热力计算与部件匹配.md">
+      <div class="doc-head"><span class="doc-no">07</span><span class="doc-title">热管理集成系统热力计算与部件匹配</span></div>
+      <p class="desc">热负荷/流量/换热器/压缩机排量/充注量/压降七组可复算算例、部件匹配矩阵</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/70_热管理集成系统设计/07_热管理集成系统热力计算与部件匹配.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/70_热管理集成系统设计/07_热管理集成系统热力计算与部件匹配.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="70_热管理集成系统设计/08_热管理集成前沿技术与路线图.md">
+      <div class="doc-head"><span class="doc-no">08</span><span class="doc-title">热管理集成前沿技术与路线图</span></div>
+      <p class="desc">四种冷媒对比、直冷直热、硬件/控制集成路线、800V 快充、TRL 自评、2026–2030 路线图</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/70_热管理集成系统设计/08_热管理集成前沿技术与路线图.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/70_热管理集成系统设计/08_热管理集成前沿技术与路线图.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+    <li data-doc="70_热管理集成系统设计/09_热管理集成设计交付物与评审清单.md">
+      <div class="doc-head"><span class="doc-no">09</span><span class="doc-title">热管理集成设计交付物与评审清单</span></div>
+      <p class="desc">G0~G4 交付物与评审问题、30 条评审核查、风险登记册模板、术语表</p>
+      <div class="doc-foot"><span class="tag b">B级</span><span class="acts"><a href="https://github.com/samuelshi777/Samuel-thermal/blob/main/70_热管理集成系统设计/09_热管理集成设计交付物与评审清单.md" target="_blank" rel="noopener">阅读</a><a href="https://github.com/samuelshi777/Samuel-thermal/edit/main/70_热管理集成系统设计/09_热管理集成设计交付物与评审清单.md" target="_blank" rel="noopener">编辑</a></span></div>
+    </li>
+  </ul>
 
   <div class="note">
     <b>阅读约定：</b>证据等级 <span class="tag a">A级</span> 可溯源原文（召回公告 / 标准条目） · <span class="tag b">B级</span> 二手可信 / 行业通识（含 AI 整理） · <span class="tag c">C级</span> 待验证线索。
